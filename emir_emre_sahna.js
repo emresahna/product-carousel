@@ -8,303 +8,7 @@
 
     // Add styles
     const style = document.createElement('style');
-    style.textContent = `
-        .product-main-container {
-            width: 100%;
-            padding-bottom: 50px;
-            padding-left: 15px;
-            padding-right: 15px;
-            max-width: 1180px;
-            position: relative;
-            margin: 0 auto;
-        }
-        
-        .product-carousel-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-family: Quicksand-SemiBold;
-            font-weight: 700;
-        }
-
-        .product-carousel-title h2 {
-            font-size: 24px;
-            color: #333;
-            margin: 0;
-        }
-
-        .product-carousel-container {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            margin: 0 auto;
-        }
-
-        .product-carousel-wrapper {
-            display: flex;
-            gap: 0px;
-            transition: transform 0.3s ease;
-            padding: 20px 0;
-            align-items: stretch; /* ensure cards have same height */
-        }
-
-        .product-card {
-            position: relative;
-            border: 1px solid rgba(224, 224, 224, 0.65);
-            border-radius: 8px;
-            min-width: 275.5px;
-            max-width: 275.5px;
-            flex: 0 0 275.5px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            margin-right: 16px;
-            overflow: hidden;
-        }
-
-        .product-card:hover {
-            border: 1px solid #ccc;
-        }
-
-        .product-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: contain;
-            margin: 0;
-            background:rgb(255, 255, 255);
-        }
-        
-        .product-image-wrapper {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-        }
-        
-        .product-info {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .product-card h2 {
-            margin: 0 0 6px 0;
-            color: #333;
-            font-size: 12px;
-            line-height: 1.4;
-            text-align: left;
-            word-break: break-word;
-            overflow-wrap: break-word;
-        }
-        
-        .product-rating {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-bottom: auto;
-        }
-        
-        .stars {
-            display: flex;
-            gap: 2px;
-            color: #ff8c00;
-            font-size: 12px;
-        }
-        
-        .star {
-            
-        }
-        
-        .rating-count {
-            color: #999;
-            font-size: 11px;
-            margin-left: 2px;
-        }
-        
-        .product-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 50px;
-            line-height: 20px;
-        }
-
-        .price-container {
-            text-align: left;
-            margin: 0;
-        }
-
-        .price {
-            font-size: 20px;
-            color: #000;
-            font-weight: bold;
-            display: flex;
-            align-items: baseline;
-            gap: 2px;
-        }
-
-        .price.has-discount {
-            color: #00A365;
-        }
-
-        .price-decimals {
-            font-size: 14px;
-        }
-
-        .currency {
-            font-size: 14px;
-            color: inherit;
-            margin-left: 2px;
-        }
-
-
-        .original-price {
-            display: inline-block;
-            text-decoration: line-through;
-            color: #999;
-            font-size: 12px;
-            margin-bottom: 2px;
-            margin-right: 8px;
-        }
-
-        .discount-badge {
-            background-color: #00A365;
-            color: white;
-            padding: 1px 4px;
-            border-radius: 16px;
-            font-size: 12px;
-            font-weight: normal;
-            display: inline-block;
-        }
-
-        .add-to-cart {
-            width: 40px;
-            height: 40px;
-            border-radius: 100%;
-            background-color: white;
-            border: 1px solid rgba(224, 224, 224, 0.71);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .add-to-cart svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .add-to-cart svg path {
-            stroke: rgb(44, 111, 255);
-            stroke-width: 2.5;
-        }
-
-        .add-to-cart:hover {
-            background-color: rgb(44, 111, 255);
-            border-color:rgb(44, 111, 255);
-        }
-
-        .add-to-cart:hover svg path {
-            stroke: white;
-        }
-
-        .heart-icon {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 28px;
-            height: 28px;
-            z-index: 1;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: transparent;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .heart-icon svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .heart-icon svg path {
-            stroke: #999;
-            fill: transparent;
-            stroke-width: 1;
-        }
-        
-        .heart-icon:hover svg path {
-            stroke:rgb(255, 140, 0);
-        }
-
-        .heart-icon.favorite svg path {
-            fill: rgb(255, 140, 0);
-            stroke: rgb(255, 140, 0);
-        }
-
-        .carousel-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 40px;
-            height: 40px;
-            background: white;
-            border-radius: 50%;
-            border: 1px solid rgb(172, 172, 172);
-            cursor: pointer;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .carousel-nav.prev {
-            left: -50px;
-        }
-
-        .carousel-nav.next {
-            right: -50px;
-        }
-
-        .carousel-nav svg {
-            width: 24px;
-            height: 24px;
-        }
-        
-        @media (max-width: 768px) {
-            .product-main-container {
-                padding-left: 45px;
-                padding-right: 45px;
-            }
-            
-            .carousel-nav.prev {
-                left: 5px;
-            }
-            
-            .carousel-nav.next {
-                right: 5px;
-            }
-            
-            .carousel-nav {
-                width: 35px;
-                height: 35px;
-            }
-            
-            .carousel-nav svg {
-                width: 20px;
-                height: 20px;
-            }
-            
-            .product-card h2 {
-                font-size: 11px;
-            }
-        }
-    `;
+    style.textContent = `.product-main-container{width:100%;padding-bottom:50px;padding-left:15px;padding-right:15px;max-width:1180px;position:relative;margin:0 auto}.product-carousel-title{display:flex;align-items:center;justify-content:space-between;font-family:Quicksand-SemiBold;font-weight:700}.product-carousel-title h2{font-size:24px;color:#333;margin:0}.product-carousel-container{position:relative;width:100%;overflow:hidden;margin:0 auto}.product-carousel-wrapper{display:flex;transition:transform 0.3s ease;padding:20px 0;align-items:stretch}.product-card{position:relative;border:1px solid rgba(224,224,224,0.65);border-radius:8px;max-width:275.5px;flex:0 0 275.5px;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;text-decoration:none;color:inherit;display:flex;flex-direction:column;margin-right:16px;overflow:hidden}.product-card:hover{border:1px solid #ccc}.product-card img{width:100%;height:200px;object-fit:contain;margin:0;background:rgb(255,255,255)}.product-image-wrapper{position:relative;width:100%;overflow:hidden}.product-info{padding:12px;display:flex;flex-direction:column;flex-grow:1}.product-card h2{margin:0 0 6px 0;color:#333;font-size:12px;line-height:1.4;text-align:left;word-break:break-word;overflow-wrap:break-word}.product-rating{display:flex;align-items:center;gap:4px;margin-bottom:auto}.stars{display:flex;gap:2px;color:#ff8c00;font-size:12px}.rating-count{color:#999;font-size:11px;margin-left:2px}.product-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:50px;line-height:20px}.price-container{text-align:left;margin:0}.price{font-size:20px;color:#000;font-weight:bold;display:flex;align-items:baseline;gap:2px}.price.has-discount{color:#00A365}.price-decimals{font-size:14px}.currency{font-size:14px;color:inherit;margin-left:2px}.original-price{display:inline-block;text-decoration:line-through;color:#999;font-size:12px;margin-bottom:2px;margin-right:8px}.discount-badge{background-color:#00A365;color:#FFFFFF;padding:1px 4px;border-radius:16px;font-size:12px;font-weight:normal;display:inline-block}.add-to-cart{width:40px;height:40px;border-radius:100%;background-color:#FFFFFF;border:1px solid rgba(224,224,224,0.71);cursor:pointer;display:flex;align-items:center;justify-content:center}.add-to-cart svg{width:18px;height:18px}.add-to-cart svg path{stroke:rgb(44,111,255);stroke-width:2.5}.add-to-cart:hover{background-color:rgb(44,111,255);border-color:rgb(44,111,255)}.add-to-cart:hover svg path{stroke:#FFFFFF}.heart-icon{position:absolute;top:10px;right:10px;width:28px;height:28px;z-index:1;cursor:pointer;transition:all 0.3s;background:transparent;border-radius:50%;display:flex;align-items:center;justify-content:center}.heart-icon svg{width:20px;height:20px}.heart-icon svg path{stroke:#999;fill:transparent;stroke-width:1}.heart-icon:hover svg path{stroke:rgb(255,140,0)}.heart-icon.favorite svg path{fill:rgb(255,140,0);stroke:rgb(255,140,0)}.carousel-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;background:#FFFFFF;border-radius:50%;border:1px solid rgb(234,234,234);cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}.carousel-nav.prev{left:-50px}.carousel-nav.next{right:-50px}.carousel-nav svg{width:24px;height:24px}`;
     document.head.appendChild(style);
 
     // Function to build the product carousel
@@ -392,6 +96,24 @@
         wrapperDiv.innerHTML = productsHTML;
         containerDiv.appendChild(wrapperDiv);
 
+        // Add event listener for favorite hearts
+        wrapperDiv.querySelectorAll('.heart-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+                const productId = Number(icon.dataset.productId);
+                let favorites = JSON.parse(localStorage.getItem('favoriteProducts') || '[]');
+                
+                if (favorites.includes(productId)) {
+                    favorites = favorites.filter(id => id !== productId);
+                    icon.classList.remove('favorite');
+                } else {
+                    favorites.push(productId);
+                    icon.classList.add('favorite');
+                }
+                localStorage.setItem('favoriteProducts', JSON.stringify(favorites));
+            });
+        });
+
         mainDiv.appendChild(titleDiv);
         mainDiv.appendChild(containerDiv);
         mainDiv.appendChild(prevButton);
@@ -404,16 +126,21 @@
         const itemWidth = cardWidth + gap;
         
         function getMaxPosition() {
-            if (containerDiv.clientWidth < 600) {
-                return products.length - 2;
+            if (containerDiv.clientWidth > 1280) {
+                return products.length - 4;
             }
-            return products.length - 4;
+            if (containerDiv.clientWidth > 994) {
+                return products.length - 3;
+            }
+            return products.length - 2;
         }
 
         function updateCarouselPosition() {
             const slideAmount = currentPosition * itemWidth;
             wrapperDiv.style.transform = `translateX(${-slideAmount}px)`;
         }
+
+        let maxPos = getMaxPosition();
 
         prevButton.addEventListener('click', () => {
             if (currentPosition > 0) {
@@ -423,16 +150,14 @@
         });
 
         nextButton.addEventListener('click', () => {
-            const maxPos = getMaxPosition();
             if (currentPosition < maxPos) {
                 currentPosition++;
                 updateCarouselPosition();
             }
         });
         
-        // Handle window resize
         window.addEventListener('resize', () => {
-            const maxPos = getMaxPosition();
+            maxPos = getMaxPosition();
             if (currentPosition > maxPos) {
                 currentPosition = maxPos;
             }
@@ -442,30 +167,9 @@
         // Initial position update
         updateCarouselPosition();
 
+        // Append created carousel to target element
         const targetElement = document.querySelector('eb-root cx-storefront main cx-page-layout  cx-page-slot.Section2A.has-components');
         targetElement.prepend(mainDiv);
-
-        // Add event listener for favorite hearts
-        containerDiv.addEventListener('click', (event) => {
-            const heartIcon = event.target.closest('.heart-icon');
-            if (heartIcon) {
-                event.preventDefault();
-                const productId = Number(heartIcon.dataset.productId);
-                let favorites = JSON.parse(localStorage.getItem('favoriteProducts') || '[]');
-                
-                if (favorites.includes(productId)) {
-                    // Remove from favorites
-                    favorites = favorites.filter(id => id !== productId);
-                    heartIcon.classList.remove('favorite');
-                } else {
-                    // Add to favorites
-                    favorites.push(productId);
-                    heartIcon.classList.add('favorite');
-                }
-
-                localStorage.setItem('favoriteProducts', JSON.stringify(favorites));
-            }
-        });
     };
 
     // Check if products are in local storage
